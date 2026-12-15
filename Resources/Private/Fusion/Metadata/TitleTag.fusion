@@ -1,6 +1,7 @@
 prototype(Neos.Seo:TitleTag) < prototype(Neos.Fusion:Component) {
     suffix = ${site.context.currentSite.name}
     titleOverride = ${q(node).property('titleOverride')}
+    renderBreadcrumb = true
     breadcrumbSeparator = ' - '
     suffixSeparator = ${this.breadcrumbSeparator}
     outputSuffixOnTitleOverride = true
@@ -8,6 +9,7 @@ prototype(Neos.Seo:TitleTag) < prototype(Neos.Fusion:Component) {
     renderSuffix = ${this.suffix && (this.titleOverride ? this.outputSuffixOnTitleOverride : true)}
 
     @context {
+        renderBreadcrumb = ${this.renderBreadcrumb}
         breadcrumbSeparator = ${this.breadcrumbSeparator}
         titleOverride = ${this.titleOverride}
     }
@@ -17,6 +19,11 @@ prototype(Neos.Seo:TitleTag) < prototype(Neos.Fusion:Component) {
             condition = ${titleOverride}
             renderer = ${titleOverride}
             @position = 'start'
+        }
+
+        pageTitle {
+            condition = ${!renderBreadcrumb}
+            renderer = ${q(documentNode).property('title')}
         }
 
         default {

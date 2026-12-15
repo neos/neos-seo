@@ -21,6 +21,14 @@ Page title
 The default `<title>` tag rendering in the `Neos.Neos:Page` Fusion object is a "reverse breadcrumb" of the regular
 title field(s). This is done in `Neos.Seo:TitleTag` with a configurable separator.
 
+To render only the title of the current page instead of the breadcrumb, set `renderBreadcrumb` to `false`::
+
+  prototype(Neos.Seo:TitleTag) {
+      renderBreadcrumb = false
+  }
+
+The site name is still added as suffix, so a subpage renders as `Page title - Site name`.
+
 A new field `titleOverride` is added to `Neos.Neos:Document` via the `Neos.Seo:TitleTagMixin`. The new field is
 used as the `<title>` tag content if it is filled (see `Neos.Seo:TitleTag`).
 
